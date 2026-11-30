@@ -1,10 +1,11 @@
 name: Horaires TER
 
-# Toutes les 15 minutes : horaires Gujan-Mestras <-> Bordeaux Saint-Jean (données ouvertes SNCF),
-# publiés sur la branche « donnees » pour le script Cloudflare.
+# Horaires Gujan-Mestras <-> Bordeaux Saint-Jean (données ouvertes SNCF), publiés sur la branche
+# « donnees » pour le script Cloudflare. C'est Cloudflare qui le lance toutes les 15 minutes (jeton
+# GITHUB_JETON) ; les passages planifiés par GitHub, souvent oubliés, ne servent plus que de secours.
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "17,47 * * * *" # hors du début d'heure, où GitHub abandonne le plus de passages
   workflow_dispatch:
   push:
     branches: [main, master]
